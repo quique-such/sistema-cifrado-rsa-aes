@@ -14,7 +14,7 @@ Distribución segura de contenidos con tres piezas: un servidor de contenidos, u
 
 ## Cómo funciona
 
-El cliente nunca recibe la clave de un fichero en claro: se la da el servidor de licencias cifrada con una clave de sesión que solo conocen los dos.
+El cliente nunca recibe la clave de un fichero en claro.
 
 ```mermaid
 sequenceDiagram
@@ -24,10 +24,9 @@ sequenceDiagram
     C->>SC: Usuario y DESCARGAR dragon_cifrado.png
     SC->>SC: Descifra, pone la marca de agua con el usuario y vuelve a cifrar con AES-256
     SC->>C: Fichero cifrado
-    C->>SL: Conecta
-    SL->>C: Clave pública RSA-2048
+    SL->>C: Al conectar, clave pública RSA-2048
     C->>SL: Clave de sesión AES-256, cifrada con RSA-OAEP
-    C->>SL: Nombre del fichero cifrado con la clave de sesión, firmado con RSA-PSS
+    C->>SL: Nombre del fichero cifrado con la clave de sesión, firmado con RSA-PSS, junto con su clave pública
     SL->>SL: Verifica la firma y busca la clave del fichero
     SL->>C: Clave del fichero, cifrada con la clave de sesión
     C->>C: Descifra la clave y después el fichero
@@ -35,9 +34,9 @@ sequenceDiagram
 
 ## Ejemplo
 
-A la izquierda, la imagen tal como está en el servidor. A la derecha, la que obtiene el cliente al descargarla y descifrarla, con su nombre de usuario como marca de agua.
+A la izquierda, la imagen sin marca. A la derecha, la que recibe el cliente al descargarla y descifrarla.
 
-<p><img src="archivos/dragon.png" width="49%" alt="Imagen original en el servidor"> <img src="descargas/dragon_descifrado.png" width="49%" alt="Imagen descifrada por el cliente, con la marca de agua del usuario"></p>
+<p><img src="docs/sin-marca.jpg" width="49%" alt="Imagen original, sin marca de agua"> <img src="docs/con-marca.jpg" width="49%" alt="Imagen descifrada por el cliente, con la marca de agua del usuario"></p>
 
 ## Cómo ejecutarlo
 
@@ -60,6 +59,7 @@ python cliente.py
 | `cifrador.py` | Cifrado y descifrado de ficheros con AES |
 | `archivos/, descargas/` | Contenidos de ejemplo y descargas del cliente |
 | `claves.txt` | Clave de ejemplo de los contenidos de prueba |
+| `docs/` | Imágenes del README, sacadas de los contenidos de ejemplo |
 
 ---
 
