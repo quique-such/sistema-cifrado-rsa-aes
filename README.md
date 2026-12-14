@@ -40,12 +40,11 @@ A la izquierda, la imagen sin marca. A la derecha, la que recibe el cliente al d
 
 ## Limitaciones
 
-Es un proyecto de clase y tiene huecos que un sistema real tendría que cerrar:
+Es un proyecto de clase y no está pensado para un uso real:
 
-- La firma solo demuestra que el mensaje llega intacto. El cliente crea una clave nueva en cada petición, así que no identifica a nadie y cualquiera puede pedir la clave de un fichero.
-- El cliente acepta cualquier clave pública que le llegue, así que alguien en medio podría hacerse pasar por el servidor de licencias.
-- El servidor de contenidos no comprueba el nombre que se pide, y con `DESCARGAR ../claves.txt` se podría bajar el almacén de claves.
-- `claves.txt` está en el repo para que la demo funcione, y con él se puede descifrar el ejemplo sin pasar por el servidor de licencias.
+- Nada autentica a nadie. La firma se comprueba con una clave que viaja con el propio mensaje, así que no demuestra nada, y el cliente acepta cualquier clave pública que le llegue. Cualquiera puede pedir la clave de un fichero, y alguien en medio podría hacerse pasar por cualquiera de las partes.
+- El servidor de contenidos entrega cualquier fichero que se le pida: los originales sin cifrar de `archivos/` y, con una ruta como `../claves.txt`, cualquier fichero del equipo. El cliente, a su vez, guarda lo que recibe con el nombre que le diga el servidor.
+- Los servidores imprimen las claves en la terminal, y `claves.txt` está en el repo para que la demo funcione.
 
 ## Cómo ejecutarlo
 
