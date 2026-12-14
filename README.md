@@ -34,7 +34,7 @@ sequenceDiagram
 
 ## Ejemplo
 
-A la izquierda, la imagen sin marca. A la derecha, la que recibe el cliente al descargarla y descifrarla.
+A la izquierda, la imagen sin marca. A la derecha, así queda la que descarga el usuario Quique.
 
 <p><img src="docs/sin-marca.jpg" width="49%" alt="Imagen original, sin marca de agua"> <img src="docs/con-marca.jpg" width="49%" alt="Imagen descifrada por el cliente, con la marca de agua del usuario"></p>
 
@@ -43,7 +43,8 @@ A la izquierda, la imagen sin marca. A la derecha, la que recibe el cliente al d
 Es un proyecto de clase y no está pensado para un uso real:
 
 - Nada autentica a nadie. La firma se comprueba con una clave que viaja con el propio mensaje, así que no demuestra nada, y el cliente acepta cualquier clave pública que le llegue. Cualquiera puede pedir la clave de un fichero, y alguien en medio podría hacerse pasar por cualquiera de las partes.
-- El servidor de contenidos entrega cualquier fichero que se le pida: los originales sin cifrar de `archivos/` y, con una ruta como `../claves.txt`, cualquier fichero del equipo. El cliente, a su vez, guarda lo que recibe con el nombre que le diga el servidor.
+- El servidor de contenidos entrega cualquier fichero que se le pida: los originales sin cifrar de `archivos/` y, con una ruta como `../claves.txt`, cualquier fichero del equipo, y a las imágenes que alcance les pone la marca de agua. El cliente, a su vez, guarda lo que recibe con el nombre que le diga el servidor.
+- El servidor trabaja sobre los ficheros originales: cada descarga deja una copia descifrada en `archivos/`, reescribe `claves.txt` y la marca de agua se suma a las anteriores.
 - Los servidores imprimen las claves en la terminal, y `claves.txt` está en el repo para que la demo funcione.
 
 ## Cómo ejecutarlo
