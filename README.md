@@ -38,6 +38,15 @@ A la izquierda, la imagen sin marca. A la derecha, la que recibe el cliente al d
 
 <p><img src="docs/sin-marca.jpg" width="49%" alt="Imagen original, sin marca de agua"> <img src="docs/con-marca.jpg" width="49%" alt="Imagen descifrada por el cliente, con la marca de agua del usuario"></p>
 
+## Limitaciones
+
+Es un proyecto de clase y tiene huecos que un sistema real tendría que cerrar:
+
+- La firma solo demuestra que el mensaje llega intacto. El cliente crea una clave nueva en cada petición, así que no identifica a nadie y cualquiera puede pedir la clave de un fichero.
+- El cliente acepta cualquier clave pública que le llegue, así que alguien en medio podría hacerse pasar por el servidor de licencias.
+- El servidor de contenidos no comprueba el nombre que se pide, y con `DESCARGAR ../claves.txt` se podría bajar el almacén de claves.
+- `claves.txt` está en el repo para que la demo funcione, y con él se puede descifrar el ejemplo sin pasar por el servidor de licencias.
+
 ## Cómo ejecutarlo
 
 ```bash
@@ -58,7 +67,7 @@ python cliente.py
 | `cliente.py` | Cliente |
 | `cifrador.py` | Cifrado y descifrado de ficheros con AES |
 | `archivos/, descargas/` | Contenidos de ejemplo y descargas del cliente |
-| `claves.txt` | Clave de ejemplo de los contenidos de prueba |
+| `claves.txt` | Almacén de claves del servidor, incluido para que funcione la demo |
 | `docs/` | Imágenes del README, sacadas de los contenidos de ejemplo |
 
 ---
